@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "compatibilityLevel": "JAVA_25",
+  "package": "net.tetraeder4.nullspaceunexplored.mixin",
+  "mixins": ["DoorBlockMixin"],
+  "client": ["AttackTimersAccessor", "PlayerHandAccessor", "ClientPacketListenerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

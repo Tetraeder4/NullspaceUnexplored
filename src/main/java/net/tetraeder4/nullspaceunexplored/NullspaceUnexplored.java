@@ -8,6 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.tetraeder4.nullspaceunexplored.block.ModBlocks;
 import net.tetraeder4.nullspaceunexplored.creativemodetab.ModCreativeModeTabs;
 import net.tetraeder4.nullspaceunexplored.item.ModItems;
+import net.tetraeder4.nullspaceunexplored.portal.DoorPortals;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,6 +21,7 @@ public class NullspaceUnexplored implements ModInitializer {
 		ModBlocks.registerModBlocks();
 		ModItems.registerModItems();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
+		DoorPortals.register();
 
 		FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.CARDBOARD_BLOCK, 100, 20);
 	}

@@ -1,4 +1,6 @@
 {
+  "commands.nullspaceunexplored.nextdoor": "Your next framed door opened by hand outside Nullspace has a 100% portal chance.",
+  "message.nullspaceunexplored.unavailable": "No safe entrance to Nullspace is available.",
   "item.nullspaceunexplored.drywall_debris": "Drywall Debris",
   "item.nullspaceunexplored.reinforced_brick": "Reinforced Brick",
   "item.nullspaceunexplored.light_panel": "Light Panel",
