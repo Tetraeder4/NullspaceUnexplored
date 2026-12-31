@@ -1,16 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
-  "group": "reinforced bricks",
+  "group": "backrooms",
   "key": {
-    "#": "nullspaceunexplored:drywall_debris"
+    "D": "nullspaceunexplored:drywall_debris"
   },
   "pattern": [
-    "##",
-    "##"
+    "DD",
+    "DD"
   ],
   "result": {
-    "count": 4,
     "id": "nullspaceunexplored:backrooms_wall_block"
   }
 }

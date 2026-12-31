@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wall": "nullspaceunexplored:block/backrooms_wall_block",
+    "panel": "nullspaceunexplored:block/filled_ceiling_support",
+    "particle": "#wall"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down":  { "texture": "#panel", "uv": [8, 8, 0, 16], "cullface": "down" },
+        "up":    { "texture": "#wall", "cullface": "up" },
+        "north": { "texture": "#wall", "cullface": "north" },
+        "east":  { "texture": "#wall", "cullface": "east" },
+        "south": { "texture": "#wall", "cullface": "south" },
+        "west":  { "texture": "#wall", "cullface": "west" }
+      }
+    }
+  ]
+}

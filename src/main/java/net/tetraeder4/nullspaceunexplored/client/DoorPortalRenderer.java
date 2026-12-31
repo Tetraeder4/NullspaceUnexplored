@@ -24,7 +24,6 @@ import net.minecraft.world.phys.Vec3;
 import net.tetraeder4.nullspaceunexplored.portal.DoorCrossing;
 import net.tetraeder4.nullspaceunexplored.portal.DoorView;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -38,10 +37,10 @@ public final class DoorPortalRenderer implements ClientModInitializer {
     private static final Identifier CEILING_TILE = id("textures/block/filled_ceiling_support.png");
     private static final Identifier LIGHT_TILE = id("textures/block/light_ceiling_support.png");
     // Register during client initialization so Minecraft precompiles the shaders on resource load.
-    private static final RenderType DOOR = createLayer("door_view", false);
-    private static final RenderType CROSSING = createLayer("door_crossing", true);
+    private static final RenderPipeline DOOR = createPipeline("door_view", false);
+    private static final RenderType CROSSING = createLayer(createPipeline("door_crossing", true), BLOCKS);
 
-    private static RenderType createLayer(String name, boolean fullscreen) {
+    private static RenderPipeline createPipeline(String name, boolean fullscreen) {
         var builder = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
                     .withLocation(id("pipeline/" + name))
                     .withVertexShader(id("core/door_view"))
@@ -65,9 +64,12 @@ public final class DoorPortalRenderer implements ClientModInitializer {
         } else {
             builder.withDepthStencilState(DepthStencilState.DEFAULT);
         }
-        RenderPipeline pipeline = RenderPipelines.register(builder.build());
-        return RenderType.create("nullspace_" + name, RenderSetup.builder(pipeline)
-                .withTexture("Blocks", BLOCKS)
+        return RenderPipelines.register(builder.build());
+    }
+
+    private static RenderType createLayer(RenderPipeline pipeline, Identifier texture) {
+        return RenderType.create(texture.toString(), RenderSetup.builder(pipeline)
+                .withTexture("Blocks", texture)
                 .withTexture("WallTile", WALL_TILE)
                 .withTexture("CarpetTile", CARPET_TILE)
                 .withTexture("CeilingTile", CEILING_TILE)
@@ -96,13 +98,13 @@ public final class DoorPortalRenderer implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(DoorCrossing.TYPE, (payload, context) -> {
             DoorVisibility entry = views.get(payload.id());
             if (entry == null) return;
-            bind(entry.view);
+            bindCrossing(entry);
             DoorTransition.expect(payload.id(), payload.landing(), entry.view.forward());
         });
         ClientTickEvents.END_CLIENT_TICK.register(DoorTransition::tick);
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             DoorTransition.reset();
-            views.values().forEach(DoorVisibility::release);
+            views.values().forEach(DoorVisibility::close);
             views.clear();
             approaching = null;
             uploaded = null;
@@ -119,9 +121,13 @@ public final class DoorPortalRenderer implements ClientModInitializer {
                     if (entry.approaching(state.cameraRenderState.pos)) approaching = entry;
                 }
             }
-            // Clouds are a separate pass after END_MAIN. Suppress only for frames in
-            // which the full-screen room replaces the source world.
-            if (approaching != null || DoorTransition.landing() != null) state.cloudColor = 0;
+            // Clouds and the world border render in separate passes after END_MAIN.
+            // Suppress both only for frames in which the full-screen room replaces
+            // the source world.
+            if (approaching != null || DoorTransition.landing() != null) {
+                state.cloudColor = 0;
+                state.worldBorderRenderState.alpha = 0;
+            }
         });
         LevelRenderEvents.AFTER_SOLID_FEATURES.register(this::render);
         LevelRenderEvents.END_MAIN.register(this::renderCrossing);
@@ -132,20 +138,27 @@ public final class DoorPortalRenderer implements ClientModInitializer {
         DoorVisibility old = views.remove(payload.id());
         if (old != null) {
             if (approaching == old) approaching = null;
-            old.release();
+            old.close();
         }
         if (blocks != null && payload.blocks().length == SIZE && payload.forward().getStepY() == 0) {
-            views.put(payload.id(), new DoorVisibility(payload));
+            // Each opening can show different terrain. Bake once per snapshot, even
+            // when multiple players have opened doors in the same room.
+            Identifier texture = id("door_blocks/" + payload.id());
+            DynamicTexture preview = new DynamicTexture("Nullspace door", WIDTH, DoorLighting.TEXTURE_HEIGHT, true);
+            var client = Minecraft.getInstance();
+            DoorLighting.bake(preview.getPixels(), payload.blocks(), client.options.ambientOcclusion().get());
+            preview.upload();
+            client.getTextureManager().register(texture, preview);
+            views.put(payload.id(), new DoorVisibility(payload, texture, preview, createLayer(DOOR, texture)));
         }
     }
 
-    // Most doorways share the same entrance. Flush each draw before rebinding a
-    // different snapshot, including the one selected by the server for arrival.
-    private void bind(DoorView view) {
-        if (Arrays.equals(uploaded, view.blocks())) return;
-        DoorLighting.bake(blocks.getPixels(), view.blocks(), Minecraft.getInstance().options.ambientOcclusion().get());
+    // The full-screen pass outlives the door's close packet during a dimension change.
+    private void bindCrossing(DoorVisibility entry) {
+        if (uploaded == entry.view.blocks()) return;
+        blocks.getPixels().copyFrom(entry.preview.getPixels());
         blocks.upload();
-        uploaded = view.blocks();
+        uploaded = entry.view.blocks();
     }
 
     private void render(LevelRenderContext context) {
@@ -164,16 +177,18 @@ public final class DoorPortalRenderer implements ClientModInitializer {
                 continue;
             }
 
-            bind(view);
-            Vec3 left = forward.getCounterClockWise().getUnitVec3();
-            Vec3 a = bottom.add(left.scale(view.maxX()));
-            Vec3 b = bottom.add(left.scale(view.minX()));
-            VertexConsumer vertices = context.bufferSource().getBuffer(DOOR);
-            vertex(vertices, a, forward, view.maxX(), 0, 255);
-            vertex(vertices, b, forward, view.minX(), 0, 255);
-            vertex(vertices, b.add(0, 2, 0), forward, view.minX(), 2, 255);
-            vertex(vertices, a.add(0, 2, 0), forward, view.maxX(), 2, 255);
-            entry.draw(camera, () -> context.bufferSource().endBatch(DOOR));
+            // Draw behind the entire door. Its opaque pixels have already written
+            // depth, so the same continuous view shows through the cutouts.
+            float half = APERTURE_HALF_WIDTH;
+            Vec3 left = forward.getCounterClockWise().getUnitVec3().scale(half);
+            Vec3 a = bottom.add(left);
+            Vec3 b = bottom.subtract(left);
+            VertexConsumer vertices = context.bufferSource().getBuffer(entry.layer);
+            vertex(vertices, a, forward, half, 0, 255);
+            vertex(vertices, b, forward, -half, 0, 255);
+            vertex(vertices, b.add(0, 2, 0), forward, -half, 2, 255);
+            vertex(vertices, a.add(0, 2, 0), forward, half, 2, 255);
+            entry.draw(camera, () -> context.bufferSource().endBatch(entry.layer));
         }
     }
 
@@ -188,7 +203,7 @@ public final class DoorPortalRenderer implements ClientModInitializer {
             forward = Direction.SOUTH;
             alpha = DoorTransition.opacity();
         } else if (approaching != null) {
-            bind(approaching.view);
+            bindCrossing(approaching);
             forward = approaching.view.forward();
             offset = camera.subtract(approaching.view.bottom());
             alpha = 255;

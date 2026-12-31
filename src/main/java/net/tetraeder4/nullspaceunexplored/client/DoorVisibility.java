@@ -3,7 +3,10 @@ package net.tetraeder4.nullspaceunexplored.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
@@ -17,6 +20,9 @@ import static org.lwjgl.opengl.GL33C.GL_ANY_SAMPLES_PASSED;
 
 final class DoorVisibility {
     final DoorView view;
+    final DynamicTexture preview;
+    final RenderType layer;
+    private final Identifier texture;
     private final long opened = Util.getMillis();
     private int query;
     private boolean pending;
@@ -26,8 +32,16 @@ final class DoorVisibility {
     private double previousDepth = Double.NaN;
     private boolean crossing;
 
-    DoorVisibility(DoorView view) {
+    DoorVisibility(DoorView view, Identifier texture, DynamicTexture preview, RenderType layer) {
         this.view = view;
+        this.texture = texture;
+        this.preview = preview;
+        this.layer = layer;
+    }
+
+    void close() {
+        release();
+        Minecraft.getInstance().getTextureManager().release(texture);
     }
 
     // Predict the near-plane crossing only after approaching from the entry side.
@@ -82,7 +96,7 @@ final class DoorVisibility {
         }
     }
 
-    void release() {
+    private void release() {
         if (query != 0) glDeleteQueries(query);
         query = 0;
         pending = false;
@@ -104,8 +118,9 @@ final class DoorVisibility {
     private boolean visibleByRay(CameraRenderState camera) {
         Minecraft client = Minecraft.getInstance();
         Vec3 left = view.forward().getCounterClockWise().getUnitVec3();
+        double half = DoorView.APERTURE_HALF_WIDTH - 0.001;
         for (int u = 0; u <= 6; u++) {
-            double x = view.minX() + 0.001 + (view.maxX() - view.minX() - 0.002) * u / 6;
+            double x = -half + 2 * half * u / 6;
             for (int v = 0; v <= 12; v++) {
                 Vec3 point = view.bottom().add(left.scale(x)).add(0, 0.001 + 1.998 * v / 12, 0);
                 if (!camera.cullFrustum.isVisible(AABB.ofSize(point, 0.15, 0.18, 0.15))) continue;

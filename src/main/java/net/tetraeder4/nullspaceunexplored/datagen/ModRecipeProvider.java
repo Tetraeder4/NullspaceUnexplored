@@ -62,7 +62,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .requires(Items.GRAVEL, 4)
                         .requires(Items.PAPER, 1)
                         .unlockedBy(getHasName(ModItems.DRYWALL_DEBRIS), has(ModItems.DRYWALL_DEBRIS))
-                        .group("Backrooms").save(output, "drywall_from_sand_gravel_paper");
+                        .group("backrooms").save(output, "drywall_from_sand_gravel_paper");
 
                 shapeless(RecipeCategory.MISC, ModItems.CARDBOARD, 4)
                         .requires(ModBlocks.CARDBOARD_BLOCK)
@@ -102,9 +102,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
                         .group("cardboard").save(output, "cardboard_from_paper");
 
-                bricksBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BACKROOMS_WALL_BLOCK, Ingredient.of(ModItems.DRYWALL_DEBRIS))
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BACKROOMS_WALL_BLOCK, 1)
+                        .pattern("DD")
+                        .pattern("DD")
+                        .define('D', ModItems.DRYWALL_DEBRIS)
                         .unlockedBy(getHasName(ModItems.DRYWALL_DEBRIS), has(ModItems.DRYWALL_DEBRIS))
-                        .group("reinforced bricks").save(output);
+                        .group("backrooms").save(output);
 
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DRYWALL_SLAB, ModBlocks.BACKROOMS_WALL_BLOCK);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOGGY_CARPET_SLAB, ModBlocks.BACKROOMS_CARPET_BLOCK);

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "group": "Backrooms",
+  "group": "backrooms",
   "ingredients": [
     "minecraft:sand",
     "minecraft:sand",

@@ -3,11 +3,17 @@
     "type=normal": {
       "model": "nullspaceunexplored:block/ceiling_support"
     },
-    "type=ceiling_panel": {
+    "type=ceiling_panel,enclosed=false": {
       "model": "nullspaceunexplored:block/ceiling_panel"
     },
-    "type=light_panel": {
+    "type=light_panel,enclosed=false": {
       "model": "nullspaceunexplored:block/light_ceiling_support"
+    },
+    "type=ceiling_panel,enclosed=true": {
+      "model": "nullspaceunexplored:block/enclosed_ceiling_panel"
+    },
+    "type=light_panel,enclosed=true": {
+      "model": "nullspaceunexplored:block/enclosed_light_panel"
     }
   }
 }

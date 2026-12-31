@@ -68,15 +68,7 @@ public final class DoorPortals {
                             return 1;
                         }))));
 
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
-                EntranceRoom.preload(server.getLevel(BACKROOMS)));
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            // Renew the 30-second ticket while players are online and let it expire on an empty server.
-            if (server.getPlayerCount() > 0 && server.getTickCount() % 400 == 0) {
-                EntranceRoom.preload(server.getLevel(BACKROOMS));
-            }
-            active.values().removeIf(portal -> !portal.tick());
-        });
+        ServerTickEvents.END_SERVER_TICK.register(server -> active.values().removeIf(portal -> !portal.tick()));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             for (Portal portal : active.values()) portal.observers.remove(handler.player);
             guaranteed.remove(handler.player.getUUID());
@@ -160,8 +152,9 @@ public final class DoorPortals {
     private static final class Portal {
         private final ServerLevel source;
         private final Frame frame;
-        private final DoorView view;
-        private final BlockPos landing;
+        private DoorView view;
+        private BlockPos landing;
+        private boolean checkedRoom;
         private final Map<ServerPlayer, Observer> observers = new HashMap<>();
         private boolean invalidated;
 
@@ -197,6 +190,27 @@ public final class DoorPortals {
             trackPlayers();
             if (observers.values().stream().noneMatch(observer -> observer.visibleTicks > 0)) return close();
 
+            ServerLevel target = source.getServer().getLevel(BACKROOMS);
+            if (target == null) return close();
+            boolean replace = !EntranceRoom.insideBorder(target, landing);
+            if (!replace && !checkedRoom && EntranceRoom.ready(target, landing)) {
+                // Preloading can reveal edited terrain or chunks from an earlier generator.
+                replace = !EntranceRoom.isSafe(target, landing);
+                checkedRoom = true;
+            }
+            if (replace) {
+                // Update the destination for everyone together.
+                BlockPos replacement = EntranceRoom.findLanding(target);
+                if (replacement == null) return close();
+                landing = replacement;
+                checkedRoom = false;
+                view = new DoorView(view.id(), view.bottom(), view.forward(), view.hingeLeft(),
+                        EntranceRoom.snapshot(target, landing));
+                for (ServerPlayer observer : observers.keySet()) ServerPlayNetworking.send(observer, view);
+            } else if (source.getServer().getTickCount() % 400 == 0) {
+                EntranceRoom.preload(target, landing);
+            }
+
             boolean watched = false;
             var iterator = observers.entrySet().iterator();
             while (iterator.hasNext()) {
@@ -204,7 +218,7 @@ public final class DoorPortals {
                 ServerPlayer player = entry.getKey();
                 Observer observer = entry.getValue();
                 if (!player.isSpectator() && crossed(player, observer.previous)) {
-                    if (!enter(player)) return close();
+                    if (!enter(player, target)) return close();
                     ServerPlayNetworking.send(player, view.closed());
                     iterator.remove();
                     continue;
@@ -235,13 +249,11 @@ public final class DoorPortals {
             return false;
         }
 
-        private boolean enter(ServerPlayer player) {
-            ServerLevel target = source.getServer().getLevel(BACKROOMS);
-            if (target == null || !EntranceRoom.isSafe(target, landing)) {
+        private boolean enter(ServerPlayer player, ServerLevel target) {
+            if (!EntranceRoom.isSafe(target, landing)) {
                 player.sendSystemMessage(Component.translatable("message.nullspaceunexplored.unavailable"));
                 return false;
             }
-            EntranceRoom.prepare(target, landing);
             // The door plane maps to the north edge of the landing block, facing south.
             Vec3 offset = player.position().subtract(view.bottom());
             double x = offset.dot(view.forward().getCounterClockWise().getUnitVec3());
@@ -249,8 +261,13 @@ public final class DoorPortals {
             Vec3 destination = landing.getBottomCenter().add(Math.clamp(x, -0.49, 0.49),
                     Math.clamp(offset.y, 0.0, 1.2), Math.clamp(z, 0.01, 0.99) - 0.5);
             var box = player.getBoundingBox().move(destination.subtract(player.position()));
-            if (!target.noCollision(player, box) || target.containsAnyLiquid(box)) {
+            if (!EntranceRoom.insideBorder(target, box) || !target.noCollision(player, box) || target.containsAnyLiquid(box)) {
                 destination = landing.getBottomCenter();
+                box = player.getBoundingBox().move(destination.subtract(player.position()));
+                if (!EntranceRoom.insideBorder(target, box) || !target.noCollision(player, box) || target.containsAnyLiquid(box)) {
+                    player.sendSystemMessage(Component.translatable("message.nullspaceunexplored.unavailable"));
+                    return false;
+                }
             }
 
             if (ServerPlayNetworking.canSend(player, DoorCrossing.TYPE)) {

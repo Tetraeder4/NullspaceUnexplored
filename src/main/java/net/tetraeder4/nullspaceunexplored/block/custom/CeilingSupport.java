@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -39,6 +40,7 @@ public class CeilingSupport extends Block {
 
     public static final EnumProperty<Type> TYPE =
             EnumProperty.create("type", Type.class);
+    public static final BooleanProperty ENCLOSED = BooleanProperty.create("enclosed");
 
     private static final VoxelShape NORMAL_SHAPE = Shapes.or(
             Block.box(0, 2, 0, 1, 16, 1),
@@ -66,7 +68,7 @@ public class CeilingSupport extends Block {
         super(properties);
 
         registerDefaultState(
-                stateDefinition.any().setValue(TYPE, Type.NORMAL)
+                stateDefinition.any().setValue(TYPE, Type.NORMAL).setValue(ENCLOSED, false)
         );
     }
 
@@ -74,7 +76,7 @@ public class CeilingSupport extends Block {
     protected void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {
-        builder.add(TYPE);
+        builder.add(TYPE, ENCLOSED);
     }
 
     @Override
@@ -84,6 +86,7 @@ public class CeilingSupport extends Block {
             BlockPos pos,
             CollisionContext context
     ) {
+        if (state.getValue(ENCLOSED)) return Shapes.block();
         return switch (state.getValue(TYPE)) {
             case NORMAL -> NORMAL_SHAPE;
             case CEILING_PANEL -> CEILING_PANEL_SHAPE;

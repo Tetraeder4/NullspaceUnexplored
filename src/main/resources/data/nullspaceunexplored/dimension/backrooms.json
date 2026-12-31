@@ -1,16 +1,15 @@
 {
   "type": "nullspaceunexplored:backrooms",
   "generator": {
-    "type": "minecraft:flat",
-    "settings": {
-      "biome": "nullspaceunexplored:nullspace",
-      "layers": [
-        {
-          "block": "nullspaceunexplored:backrooms_carpet_block",
-          "height": 1
-        }
-      ],
-      "structure_overrides": []
-    }
+    "type": "nullspaceunexplored:nullspace",
+    "biome": "nullspaceunexplored:nullspace",
+    "height": 320,
+    "levels": [
+      { "layout": "purple",    "center": 32,  "floors": [-17, -5, 7],     "relief": 2, "ceiling": 6, "block": "minecraft:purple_wool", "enabled": false },
+      { "layout": "blue",      "center": 96,  "floors": [-19, -9, 1, 11], "relief": 1, "ceiling": 5, "block": "minecraft:blue_wool" },
+      { "layout": "backrooms", "center": 160, "floors": [-13, 0, 13],     "relief": 2, "ceiling": 6 },
+      { "layout": "orange",    "center": 224, "floors": [-18, -6, 6],     "relief": 2, "ceiling": 6, "block": "minecraft:orange_wool" },
+      { "layout": "red",       "center": 288, "floors": [-14, 0, 14],     "relief": 1, "ceiling": 7, "block": "minecraft:red_wool", "enabled": false }
+    ]
   }
 }

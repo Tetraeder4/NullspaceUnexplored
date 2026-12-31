@@ -7,6 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.phys.Vec3;
 import net.tetraeder4.nullspaceunexplored.NullspaceUnexplored;
+import net.tetraeder4.nullspaceunexplored.worldgen.EntranceTemplate;
 
 // The id identifies a single opening across all viewers. An empty snapshot removes it.
 public record DoorView(int id, Vec3 bottom, Direction forward, boolean hingeLeft, byte[] blocks) implements CustomPacketPayload {
@@ -15,7 +16,8 @@ public record DoorView(int id, Vec3 bottom, Direction forward, boolean hingeLeft
         return new DoorView(id, bottom, forward, hingeLeft, new byte[0]);
     }
 
-    public static final int WIDTH = 11, HEIGHT = 5, BEHIND = 2, DEPTH = BEHIND + 12;
+    public static final int WIDTH = EntranceTemplate.WIDTH, HEIGHT = EntranceTemplate.HEIGHT;
+    public static final int BEHIND = EntranceTemplate.BEHIND, DEPTH = EntranceTemplate.DEPTH;
     public static final int SIZE = WIDTH * HEIGHT * DEPTH;
     public static final byte AIR = 0, WALL = 1, CARPET = 2, CEILING = 3, LIGHT = 4;
     public static final StreamCodec<ByteBuf, DoorView> CODEC = StreamCodec.composite(
@@ -25,18 +27,13 @@ public record DoorView(int id, Vec3 bottom, Direction forward, boolean hingeLeft
             ByteBufCodecs.BOOL, DoorView::hingeLeft,
             ByteBufCodecs.byteArray(SIZE), DoorView::blocks, DoorView::new);
 
-    // Local X increases to the viewer's left. Leave the open door's three pixels clear.
-    public float minX() {
-        return hingeLeft ? -0.5f : -5f / 16;
-    }
+    public static final float APERTURE_HALF_WIDTH = 0.5f;
 
-    public float maxX() {
-        return hingeLeft ? 5f / 16 : 0.5f;
-    }
-
+    // Only physical crossings and their first-person prediction exclude the door leaf.
     public boolean insideWidth(Vec3 offset) {
         double x = offset.dot(forward.getCounterClockWise().getUnitVec3());
-        return x >= minX() && x <= maxX();
+        double towardHinge = hingeLeft ? x : -x;
+        return towardHinge >= -APERTURE_HALF_WIDTH && towardHinge <= APERTURE_HALF_WIDTH - 3f / 16;
     }
 
     public static int index(int x, int y, int z) {
