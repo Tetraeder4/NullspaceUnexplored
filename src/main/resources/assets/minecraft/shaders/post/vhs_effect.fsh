@@ -84,32 +84,6 @@ vec3 ColorCorrect(vec3 color)
     return color;
 }
 
-/*vec3 ColorCorrect(vec3 color)
-{
-    float brightness = 1.2;
-    float saturation = 0.9;
-    float contrast = 0.8;
-
-    // Brightness
-    color -= 0.1;
-    color *= brightness;
-
-    // Saturation
-    float luminance = dot(color, vec3(0.299, 0.587, 0.114));
-    color = mix(vec3(luminance), color, saturation);
-
-    // Contrast
-    color = (color - 0.5) * contrast + 0.5;
-
-    color = color * vec3(1.5, 1.5, 0.6);
-
-    color = pow(color, vec3(1.0));
-
-    color /= 1.5;
-
-    return clamp(color, vec3(0.0), vec3(1.0));
-}*/
-
 vec3 Finalize(vec3 color, vec2 uv, float time)
 {
     float bars = rgbNoise(vec2(time, uv.y * 0.1)).r;

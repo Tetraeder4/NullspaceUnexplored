@@ -20,11 +20,9 @@ import java.util.function.Function;
 public class ModBlocks {
     //List Block + creative inventory + generate model + itemmodel + texture + lang file + block tag + recipe + loottable
     public static final Block BACKROOMS_WALL_BLOCK = registerBlock("backrooms_wall_block",
-            properties -> new Block(properties.strength(8f)
-                    .requiresCorrectToolForDrops().sound(SoundType.CHISELED_BOOKSHELF)));
+            properties -> new Block(drywallProperties(properties)));
     public static final Block BACKROOMS_CARPET_BLOCK = registerBlock("backrooms_carpet_block",
-            properties -> new Block(properties.strength(2f).speedFactor(0.8f)
-                    .sound(SoundType.WET_SPONGE)));
+            properties -> new Block(soggyCarpetProperties(properties)));
     public static final Block BACKROOMS_LAMP_BLOCK = registerBlock("backrooms_lamp_block",
             properties -> new BackroomsLampBlock(properties.strength(3f)
                     .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(BackroomsLampBlock.CLICKED) ? 15 : 0)));
@@ -36,67 +34,45 @@ public class ModBlocks {
             properties -> new Block(properties.strength(18f).requiresCorrectToolForDrops()
                     .sound(SoundType.DEEPSLATE_BRICKS)));
     public static final Block IRON_GRATE = registerBlock("iron_grate",
-            properties -> new Block(properties.requiresCorrectToolForDrops().noOcclusion()
-                    .strength(8f).sound(SoundType.COPPER_GRATE)));
+            properties -> new Block(ironGrateProperties(properties)));
     public static final Block CARDBOARD_BLOCK = registerBlock("cardboard_block",
             properties -> new Block(properties.ignitedByLava()
                     .strength(0.5f).sound(SoundType.SHELF)));
     public static final Block BLUE_BACKROOMS_CARPET_BLOCK = registerBlock("blue_backrooms_carpet_block",
-            properties ->  new Block(properties.strength(2f).speedFactor(0.8f).sound(SoundType.WET_SPONGE)));
+            properties -> new Block(soggyCarpetProperties(properties)));
     public static final Block CLEAN_TILE_BLOCK = registerBlock("clean_tile_block",
-            properties ->  new Block(properties.strength(5f).sound(SoundType.DEEPSLATE_TILES).requiresCorrectToolForDrops()));
+            properties -> new Block(properties.strength(5f).sound(SoundType.DEEPSLATE_TILES).requiresCorrectToolForDrops()));
 
 
     // non full blocks
     public static final Block DRYWALL_STAIRS = registerBlock("drywall_stairs",
             properties -> new StairBlock(ModBlocks.BACKROOMS_WALL_BLOCK.defaultBlockState(),
-                    properties.strength(8f)
-                    .requiresCorrectToolForDrops()
-                            .sound(SoundType.CHISELED_BOOKSHELF)));
+                    drywallProperties(properties)));
     public static final Block DRYWALL_SLAB = registerBlock("drywall_slab",
-            properties -> new SlabBlock(properties.strength(8f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.CHISELED_BOOKSHELF)));
+            properties -> new SlabBlock(drywallProperties(properties)));
     public static final Block DRYWALL_WALL = registerBlock("drywall_wall",
-            properties -> new WallBlock(properties.strength(8f)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.CHISELED_BOOKSHELF)));
+            properties -> new WallBlock(drywallProperties(properties)));
     public static final Block SOGGY_CARPET_STAIRS = registerBlock("soggy_carpet_stairs",
             properties -> new StairBlock(ModBlocks.BACKROOMS_CARPET_BLOCK.defaultBlockState(),
-                    properties.strength(2f).speedFactor(0.8f)
-                    .sound(SoundType.WET_SPONGE)));
+                    soggyCarpetProperties(properties)));
     public static final Block SOGGY_CARPET_SLAB = registerBlock("soggy_carpet_slab",
-            properties -> new SlabBlock(properties.strength(2f).speedFactor(0.8f)
-                    .sound(SoundType.WET_SPONGE)));
+            properties -> new SlabBlock(soggyCarpetProperties(properties)));
     public static final Block IRON_GRATE_STAIRS = registerBlock("iron_grate_stairs",
-            properties -> new StairBlock(ModBlocks.IRON_GRATE.defaultBlockState(), properties.requiresCorrectToolForDrops().noOcclusion()
-                    .strength(8f).sound(SoundType.COPPER_GRATE)));
+            properties -> new StairBlock(ModBlocks.IRON_GRATE.defaultBlockState(), ironGrateProperties(properties)));
     public static final Block IRON_GRATE_SLAB = registerBlock("iron_grate_slab",
-            properties -> new SlabBlock(properties.requiresCorrectToolForDrops().noOcclusion()
-                    .strength(8f).sound(SoundType.COPPER_GRATE)));
+            properties -> new SlabBlock(ironGrateProperties(properties)));
     public static final Block CARDBOARD_STAIRS = registerBlock("cardboard_stairs",
             properties -> new StairBlock(ModBlocks.CARDBOARD_BLOCK.defaultBlockState(),
-                    properties.strength(0.5f).sound(SoundType.SHELF)));
+                    cardboardProperties(properties)));
     public static final Block CARDBOARD_SLAB = registerBlock("cardboard_slab",
-            properties -> new SlabBlock(properties
-                    .strength(0.5f).sound(SoundType.SHELF)));
+            properties -> new SlabBlock(cardboardProperties(properties)));
 
     //BLACK_MOLD
-    public static final Block BLACK_MOLD_1 = registerBlock("black_mold_1",
-            properties -> new GlowLichenBlock(
-                    properties.strength(0.3f).sound(SoundType.FUNGUS).noOcclusion().noCollision()));
-    public static final Block BLACK_MOLD_2 = registerBlock("black_mold_2",
-            properties -> new GlowLichenBlock(
-                    properties.strength(0.3f).sound(SoundType.FUNGUS).noOcclusion().noCollision()));
-    public static final Block BLACK_MOLD_3 = registerBlock("black_mold_3",
-            properties -> new GlowLichenBlock(
-                    properties.strength(0.3f).sound(SoundType.FUNGUS).noOcclusion().noCollision()));
-    public static final Block BLACK_MOLD_4 = registerBlock("black_mold_4",
-            properties -> new GlowLichenBlock(
-                    properties.strength(0.3f).sound(SoundType.FUNGUS).noOcclusion().noCollision()));
-    public static final Block BLACK_MOLD_5 = registerBlock("black_mold_5",
-            properties -> new GlowLichenBlock(
-                    properties.strength(0.3f).sound(SoundType.FUNGUS).noOcclusion().noCollision()));
+    public static final Block BLACK_MOLD_1 = registerBlackMold("black_mold_1");
+    public static final Block BLACK_MOLD_2 = registerBlackMold("black_mold_2");
+    public static final Block BLACK_MOLD_3 = registerBlackMold("black_mold_3");
+    public static final Block BLACK_MOLD_4 = registerBlackMold("black_mold_4");
+    public static final Block BLACK_MOLD_5 = registerBlackMold("black_mold_5");
     public static final Block MOLDY_CARPET_BLOCK = registerBlock("moldy_carpet_block",
             properties -> new Block(properties.strength(2f).speedFactor(0.6f)
                     .sound(SoundType.WET_SPONGE)));
@@ -107,21 +83,53 @@ public class ModBlocks {
 
 
 
+    private static Block registerBlackMold(String name) {
+        return registerBlock(name, properties -> new GlowLichenBlock(
+                properties.strength(0.3f).sound(SoundType.FUNGUS).noOcclusion().noCollision()));
+    }
+
+    private static BlockBehaviour.Properties drywallProperties(BlockBehaviour.Properties properties) {
+        return properties.strength(8f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.CHISELED_BOOKSHELF);
+    }
+
+    private static BlockBehaviour.Properties soggyCarpetProperties(BlockBehaviour.Properties properties) {
+        return properties.strength(2f).speedFactor(0.8f)
+                .sound(SoundType.WET_SPONGE);
+    }
+
+    private static BlockBehaviour.Properties ironGrateProperties(BlockBehaviour.Properties properties) {
+        return properties.requiresCorrectToolForDrops().noOcclusion()
+                .strength(8f).sound(SoundType.COPPER_GRATE);
+    }
+
+    private static BlockBehaviour.Properties cardboardProperties(BlockBehaviour.Properties properties) {
+        return properties.strength(0.5f).sound(SoundType.SHELF);
+    }
+
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
-        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, name))));
-        registerBlockItem(name, toRegister);
-        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, name), toRegister);
+        return registerBlock(name, function, true);
     }
 
     private static Block registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function) {
-        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, name))));
-        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, name), toRegister);
+        return registerBlock(name, function, false);
+    }
+
+    private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, boolean withBlockItem) {
+        Identifier id = NullspaceUnexplored.id(name);
+        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)));
+        if (withBlockItem) {
+            registerBlockItem(name, toRegister);
+        }
+        return Registry.register(BuiltInRegistries.BLOCK, id, toRegister);
     }
 
     private static void registerBlockItem(String name, Block block) {
-        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, name),
+        Identifier id = NullspaceUnexplored.id(name);
+        Registry.register(BuiltInRegistries.ITEM, id,
                 new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix()
-                        .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, name)))));
+                        .setId(ResourceKey.create(Registries.ITEM, id))));
     }
 
     public static void registerModBlocks() {

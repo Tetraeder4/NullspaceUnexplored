@@ -7,7 +7,6 @@ import net.tetraeder4.nullspaceunexplored.item.ModItems;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
@@ -15,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public class ModCreativeModeTabs {
 
     public static final CreativeModeTab BACKROOMS_ITEM_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, "backrooms_items"),
+            NullspaceUnexplored.id("backrooms_items"),
             FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.DRYWALL_DEBRIS))
                     .title(Component.translatable("creativemodetab.nullspaceunexplored.backrooms_items"))
                     .displayItems((parameters, output) -> {
@@ -30,7 +29,7 @@ public class ModCreativeModeTabs {
 
 
     public static final CreativeModeTab BACKROOMS_BLOCK_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(NullspaceUnexplored.MOD_ID, "backrooms_blocks"),
+            NullspaceUnexplored.id("backrooms_blocks"),
             FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.BACKROOMS_WALL_BLOCK))
                     .title(Component.translatable("creativemodetab.nullspaceunexplored.backrooms_blocks"))
                     .displayItems((parameters, output) -> {

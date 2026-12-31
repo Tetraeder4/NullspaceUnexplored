@@ -22,9 +22,6 @@
 			"net.tetraeder4.nullspaceunexplored.NullspaceUnexploredDataGenerator"
 		]
 	},
-	"mixins": [
-		"nullspaceunexplored.mixins.json"
-	],
 	"depends": {
 		"fabricloader": ">=0.19.3",
 		"minecraft": "~26.1.2",

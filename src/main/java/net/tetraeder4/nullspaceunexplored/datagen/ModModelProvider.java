@@ -1,23 +1,14 @@
 package net.tetraeder4.nullspaceunexplored.datagen;
 
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.tetraeder4.nullspaceunexplored.block.ModBlocks;
 import net.tetraeder4.nullspaceunexplored.block.custom.BackroomsLampBlock;
 import net.tetraeder4.nullspaceunexplored.block.custom.MysteriousFungusCropBlock;
@@ -56,14 +47,7 @@ public class ModModelProvider extends FabricModelProvider {
         );
 
         generators.blockStateOutput.accept(
-                MultiVariantGenerator.dispatch(
-                        block,
-                        new MultiVariant(
-                                WeightedList.<Variant>builder()
-                                        .add(new Variant(model))
-                                        .build()
-                        )
-                )
+                MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model))
         );
     }
 
@@ -76,13 +60,6 @@ public class ModModelProvider extends FabricModelProvider {
         Identifier stairs = ModelTemplates.STAIRS_STRAIGHT.create(stairsBlock, mapping, generators.modelOutput);
         Identifier stairsInner = ModelTemplates.STAIRS_INNER.create(stairsBlock, mapping, generators.modelOutput);
         Identifier stairsOuter = ModelTemplates.STAIRS_OUTER.create(stairsBlock, mapping, generators.modelOutput);
-
-        BlockModelGenerators.createStairs(
-                stairsBlock,
-                new MultiVariant(WeightedList.of(new Variant(stairsInner))),
-                new MultiVariant(WeightedList.of(new Variant(stairs))),
-                new MultiVariant(WeightedList.of(new Variant(stairsOuter)))
-        );
 
         generators.blockStateOutput.accept(
                 BlockModelGenerators.createStairs(
@@ -107,13 +84,6 @@ public class ModModelProvider extends FabricModelProvider {
         Identifier slabBottom = ModelTemplates.SLAB_BOTTOM.create(slabBlock, mapping, generators.modelOutput);
         Identifier slabFull = ModelTemplates.CUBE.create(ModelLocationUtils.getModelLocation(slabBlock, "_full"), mapping, generators.modelOutput);
 
-        BlockModelGenerators.createSlab(
-                slabBlock,
-                new MultiVariant(WeightedList.of(new Variant(slabBottom))),
-                new MultiVariant(WeightedList.of(new Variant(slabTop))),
-                new MultiVariant(WeightedList.of(new Variant(slabFull)))
-        );
-
         generators.blockStateOutput.accept(
                 BlockModelGenerators.createSlab(
                         slabBlock,
@@ -133,29 +103,33 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModelGenerators.createCrossBlock(ModBlocks.MYSTERIOUS_FUNGUS_CROP, BlockModelGenerators.PlantType.NOT_TINTED, MysteriousFungusCropBlock.AGE, 0, 1, 2, 3);
 
+        Identifier cardboardTop = id("block/cardboard_block_top");
+        Identifier cardboardFront = id("block/cardboard_block_front");
+        Identifier cardboardSide = id("block/cardboard_block_side");
+
         createCustomCube(
                 blockModelGenerators,
                 ModBlocks.CARDBOARD_BLOCK,
-                Identifier.fromNamespaceAndPath("nullspaceunexplored", "block/cardboard_block_top"),
-                Identifier.fromNamespaceAndPath("nullspaceunexplored", "block/cardboard_block_top"),
-                Identifier.fromNamespaceAndPath("nullspaceunexplored", "block/cardboard_block_front"),
-                Identifier.fromNamespaceAndPath("nullspaceunexplored", "block/cardboard_block_front"),
-                Identifier.fromNamespaceAndPath("nullspaceunexplored", "block/cardboard_block_side"),
-                Identifier.fromNamespaceAndPath("nullspaceunexplored", "block/cardboard_block_side")
+                cardboardTop,
+                cardboardTop,
+                cardboardFront,
+                cardboardFront,
+                cardboardSide,
+                cardboardSide
         );
 
         createCustomStairs(
                 blockModelGenerators,
                 ModBlocks.CARDBOARD_STAIRS,
-                id("block/cardboard_block_front"),
-                id("block/cardboard_block_top")
+                cardboardFront,
+                cardboardTop
         );
 
         createCustomSlab(
                 blockModelGenerators,
                 ModBlocks.CARDBOARD_SLAB,
-                id("block/cardboard_block_front"),
-                id("block/cardboard_block_top")
+                cardboardFront,
+                cardboardTop
         );
 
         blockModelGenerators.family(ModBlocks.BACKROOMS_WALL_BLOCK)
@@ -176,8 +150,8 @@ public class ModModelProvider extends FabricModelProvider {
 
         blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BACKROOMS_LAMP_BLOCK)
                 .with(BlockModelGenerators.createBooleanModelDispatch(BackroomsLampBlock.CLICKED,
-                        new MultiVariant(WeightedList.<Variant>builder().add(new Variant(lampOnIdentifier)).build()),
-                        new MultiVariant(WeightedList.<Variant>builder().add(new Variant(lampOffIdentifier)).build()))));
+                        BlockModelGenerators.plainVariant(lampOnIdentifier),
+                        BlockModelGenerators.plainVariant(lampOffIdentifier))));
     }
 
     @Override

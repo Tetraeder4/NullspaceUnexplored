@@ -27,10 +27,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(registries, output) {
             @Override
             public void buildRecipes() {
-                //also works with lists
                 oreSmelting(List.of(ModBlocks.BACKROOMS_CARPET_BLOCK), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, Items.YELLOW_WOOL, 0.1f, 200, "soggy carpet");
                 oreSmelting(List.of(Items.BRICK), RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.REINFORCED_BRICK, 0.1f, 200, "reinforced bricks");
-                //just fyi: nineBlockStorageRecipes(RecipeCategory.MISC, ModItems.DRYWALL_DEBRIS, RecipeCategory.BUILDING_BLOCKS, ModBlocks.BACKROOMS_WALL_BLOCK);
 
                 oreBlasting(List.of(Blocks.WHITE_CONCRETE_POWDER), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, ModBlocks.CLEAN_TILE_BLOCK, 0.1f, 500, "clean tiles");
 
