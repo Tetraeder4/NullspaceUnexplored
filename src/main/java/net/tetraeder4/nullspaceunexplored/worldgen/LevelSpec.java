@@ -36,7 +36,7 @@ record LevelSpec(LevelLayout layout, int center, List<Integer> floors, int relie
     }
 
     BlockState wall() {
-        return block.orElse(ModBlocks.BACKROOMS_WALL_BLOCK).defaultBlockState();
+        return block.orElse(ModBlocks.YELLOW_WALL_BLOCK).defaultBlockState();
     }
 
     BlockState ground() {

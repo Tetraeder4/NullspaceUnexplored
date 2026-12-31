@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "wall": "nullspaceunexplored:block/backrooms_wall_block",
+    "wall": "nullspaceunexplored:block/yellow_wall_block",
     "panel": "nullspaceunexplored:block/light_ceiling_support",
     "particle": "#wall"
   },

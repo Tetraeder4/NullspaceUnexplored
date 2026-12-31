@@ -19,8 +19,10 @@ import java.util.function.Function;
 
 public class ModBlocks {
     //List Block + creative inventory + generate model + itemmodel + texture + lang file + block tag + recipe + loottable
-    public static final Block BACKROOMS_WALL_BLOCK = registerBlock("backrooms_wall_block",
-            properties -> new Block(drywallProperties(properties)));
+    public static final Block YELLOW_WALL_BLOCK = registerBlock("yellow_wall_block",
+            properties -> new Block(yellowWallProperties(properties)));
+    public static final Block WHITE_WALL_BLOCK = registerBlock("white_wall_block",
+            properties -> new Block(whiteWallProperties(properties)));
     public static final Block BACKROOMS_CARPET_BLOCK = registerBlock("backrooms_carpet_block",
             properties -> new Block(soggyCarpetProperties(properties)));
     public static final Block BACKROOMS_LAMP_BLOCK = registerBlock("backrooms_lamp_block",
@@ -45,13 +47,20 @@ public class ModBlocks {
 
 
     // non full blocks
-    public static final Block DRYWALL_STAIRS = registerBlock("drywall_stairs",
-            properties -> new StairBlock(ModBlocks.BACKROOMS_WALL_BLOCK.defaultBlockState(),
-                    drywallProperties(properties)));
-    public static final Block DRYWALL_SLAB = registerBlock("drywall_slab",
-            properties -> new SlabBlock(drywallProperties(properties)));
-    public static final Block DRYWALL_WALL = registerBlock("drywall_wall",
-            properties -> new WallBlock(drywallProperties(properties)));
+    public static final Block YELLOW_WALL_STAIRS = registerBlock("yellow_wall_stairs",
+            properties -> new StairBlock(ModBlocks.YELLOW_WALL_BLOCK.defaultBlockState(),
+                    yellowWallProperties(properties)));
+    public static final Block YELLOW_WALL_SLAB = registerBlock("yellow_wall_slab",
+            properties -> new SlabBlock(yellowWallProperties(properties)));
+    public static final Block YELLOW_WALL = registerBlock("yellow_wall",
+            properties -> new WallBlock(yellowWallProperties(properties)));
+    public static final Block WHITE_WALL_STAIRS = registerBlock("white_wall_stairs",
+            properties -> new StairBlock(ModBlocks.WHITE_WALL_BLOCK.defaultBlockState(),
+                    whiteWallProperties(properties)));
+    public static final Block WHITE_WALL_SLAB = registerBlock("white_wall_slab",
+            properties -> new SlabBlock(whiteWallProperties(properties)));
+    public static final Block WHITE_WALL = registerBlock("white_wall",
+            properties -> new WallBlock(whiteWallProperties(properties)));
     public static final Block SOGGY_CARPET_STAIRS = registerBlock("soggy_carpet_stairs",
             properties -> new StairBlock(ModBlocks.BACKROOMS_CARPET_BLOCK.defaultBlockState(),
                     soggyCarpetProperties(properties)));
@@ -88,7 +97,13 @@ public class ModBlocks {
                 properties.strength(0.3f).sound(SoundType.FUNGUS).noOcclusion().noCollision()));
     }
 
-    private static BlockBehaviour.Properties drywallProperties(BlockBehaviour.Properties properties) {
+    private static BlockBehaviour.Properties yellowWallProperties(BlockBehaviour.Properties properties) {
+        return properties.strength(8f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.CHISELED_BOOKSHELF);
+    }
+
+    private static BlockBehaviour.Properties whiteWallProperties(BlockBehaviour.Properties properties) {
         return properties.strength(8f)
                 .requiresCorrectToolForDrops()
                 .sound(SoundType.CHISELED_BOOKSHELF);

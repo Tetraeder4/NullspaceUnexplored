@@ -31,12 +31,16 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
-        add(ModBlocks.BACKROOMS_WALL_BLOCK, createMultipleDrops(ModBlocks.BACKROOMS_WALL_BLOCK, ModItems.DRYWALL_DEBRIS, 2.0f, 4.0f));
-        add(ModBlocks.DRYWALL_STAIRS, createMultipleDrops(ModBlocks.DRYWALL_STAIRS, ModItems.DRYWALL_DEBRIS, 1.0f, 3.0f));
-        add(ModBlocks.DRYWALL_SLAB, createMultipleDrops(ModBlocks.DRYWALL_SLAB, ModItems.DRYWALL_DEBRIS, .0f, 2.0f));
-        add(ModBlocks.DRYWALL_WALL, createMultipleDrops(ModBlocks.DRYWALL_WALL, ModItems.DRYWALL_DEBRIS, 2.0f, 4.0f));
+        add(ModBlocks.YELLOW_WALL_BLOCK, createMultipleDrops(ModBlocks.YELLOW_WALL_BLOCK, ModItems.YELLOW_WALL_DEBRIS, 2.0f, 4.0f));
+        add(ModBlocks.YELLOW_WALL_STAIRS, createMultipleDrops(ModBlocks.YELLOW_WALL_STAIRS, ModItems.YELLOW_WALL_DEBRIS, 1.0f, 3.0f));
+        add(ModBlocks.YELLOW_WALL_SLAB, createMultipleDrops(ModBlocks.YELLOW_WALL_SLAB, ModItems.YELLOW_WALL_DEBRIS, .0f, 2.0f));
+        add(ModBlocks.YELLOW_WALL, createMultipleDrops(ModBlocks.YELLOW_WALL, ModItems.YELLOW_WALL_DEBRIS, 2.0f, 4.0f));
 
         //drop self blocks
+        dropSelf(ModBlocks.WHITE_WALL_BLOCK);
+        dropSelf(ModBlocks.WHITE_WALL_STAIRS);
+        dropSelf(ModBlocks.WHITE_WALL_SLAB);
+        dropSelf(ModBlocks.WHITE_WALL);
         dropSelf(ModBlocks.BACKROOMS_CARPET_BLOCK);
         dropSelf(ModBlocks.MOLDY_CARPET_BLOCK);
         dropSelf(ModBlocks.CARDBOARD_BLOCK);

@@ -57,21 +57,32 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.CEILING_SUPPORT), has(ModBlocks.CEILING_SUPPORT))
                         .save(output);
 
-                shapeless(RecipeCategory.MISC, ModBlocks.BACKROOMS_WALL_BLOCK, 8)
+                shapeless(RecipeCategory.MISC, ModBlocks.YELLOW_WALL_BLOCK, 8)
                         .requires(Items.SAND, 4)
-                        .requires(Items.GRAVEL, 4)
-                        .requires(Items.PAPER, 1)
-                        .unlockedBy(getHasName(ModItems.DRYWALL_DEBRIS), has(ModItems.DRYWALL_DEBRIS))
-                        .group("backrooms").save(output, "drywall_from_sand_gravel_paper");
+                        .requires(Items.PAPER, 4)
+                        .requires(Items.YELLOW_DYE, 1)
+                        .unlockedBy(getHasName(Items.YELLOW_DYE), has(Items.YELLOW_DYE))
+                        .group("yellow wall").save(output, "yellow_wall_from_sand_paper_dye");
+
+                shapeless(RecipeCategory.MISC, ModBlocks.WHITE_WALL_BLOCK, 8)
+                        .requires(Items.SAND, 4)
+                        .requires(Items.PAPER, 4)
+                        .requires(Items.WHITE_DYE, 1)
+                        .unlockedBy(getHasName(Items.WHITE_DYE), has(Items.WHITE_DYE))
+                        .group("white wall").save(output, "white_wall_from_sand_paper_dye");
 
                 shapeless(RecipeCategory.MISC, ModItems.CARDBOARD, 4)
                         .requires(ModBlocks.CARDBOARD_BLOCK)
                         .unlockedBy(getHasName(ModBlocks.CARDBOARD_BLOCK), has(ModBlocks.CARDBOARD_BLOCK))
                         .group("cardboard").save(output);
 
-                stairBuilder(ModBlocks.DRYWALL_STAIRS, Ingredient.of(ModBlocks.DRYWALL_STAIRS))
-                        .unlockedBy(getHasName(ModBlocks.BACKROOMS_WALL_BLOCK), has(ModBlocks.BACKROOMS_WALL_BLOCK))
-                        .group("drywall").save(output);
+                stairBuilder(ModBlocks.YELLOW_WALL_STAIRS, Ingredient.of(ModBlocks.YELLOW_WALL_STAIRS))
+                        .unlockedBy(getHasName(ModBlocks.YELLOW_WALL_BLOCK), has(ModBlocks.YELLOW_WALL_BLOCK))
+                        .group("yellow wall").save(output);
+
+                stairBuilder(ModBlocks.WHITE_WALL_STAIRS, Ingredient.of(ModBlocks.WHITE_WALL_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.WHITE_WALL_BLOCK), has(ModBlocks.WHITE_WALL_BLOCK))
+                        .group("white wall").save(output);
 
                 stairBuilder(ModBlocks.SOGGY_CARPET_STAIRS, Ingredient.of(ModBlocks.BACKROOMS_CARPET_BLOCK))
                         .unlockedBy(getHasName(ModBlocks.BACKROOMS_CARPET_BLOCK), has(ModBlocks.BACKROOMS_CARPET_BLOCK))
@@ -86,8 +97,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("cardboard").save(output);
 
                 bricksBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.REINFORCED_BRICK_BLOCK, Ingredient.of(ModItems.REINFORCED_BRICK))
-                        .unlockedBy(getHasName(ModItems.DRYWALL_DEBRIS), has(ModItems.DRYWALL_DEBRIS))
-                        .group("drywall").save(output, "drywall_from_debris");
+                        .unlockedBy(getHasName(ModItems.YELLOW_WALL_DEBRIS), has(ModItems.YELLOW_WALL_DEBRIS))
+                        .group("reinforced bricks").save(output, "reinforced_brick_block");
 
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARDBOARD_BLOCK,1)
                         .pattern("CC")
@@ -102,19 +113,21 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
                         .group("cardboard").save(output, "cardboard_from_paper");
 
-                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BACKROOMS_WALL_BLOCK, 1)
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.YELLOW_WALL_BLOCK, 1)
                         .pattern("DD")
                         .pattern("DD")
-                        .define('D', ModItems.DRYWALL_DEBRIS)
-                        .unlockedBy(getHasName(ModItems.DRYWALL_DEBRIS), has(ModItems.DRYWALL_DEBRIS))
-                        .group("backrooms").save(output);
+                        .define('D', ModItems.YELLOW_WALL_DEBRIS)
+                        .unlockedBy(getHasName(ModItems.YELLOW_WALL_DEBRIS), has(ModItems.YELLOW_WALL_DEBRIS))
+                        .group("yellow wall").save(output);
 
-                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DRYWALL_SLAB, ModBlocks.BACKROOMS_WALL_BLOCK);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.YELLOW_WALL_SLAB, ModBlocks.YELLOW_WALL_BLOCK);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WHITE_WALL_SLAB, ModBlocks.WHITE_WALL_BLOCK);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOGGY_CARPET_SLAB, ModBlocks.BACKROOMS_CARPET_BLOCK);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.IRON_GRATE_SLAB, ModBlocks.IRON_GRATE_SLAB);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARDBOARD_SLAB, ModBlocks.CARDBOARD_BLOCK);
 
-                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DRYWALL_WALL, ModBlocks.BACKROOMS_WALL_BLOCK);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.YELLOW_WALL, ModBlocks.YELLOW_WALL_BLOCK);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WHITE_WALL, ModBlocks.WHITE_WALL_BLOCK);
             }
         };
     }

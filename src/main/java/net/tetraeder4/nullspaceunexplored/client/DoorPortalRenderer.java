@@ -32,7 +32,7 @@ import static net.tetraeder4.nullspaceunexplored.portal.DoorView.*;
 
 public final class DoorPortalRenderer implements ClientModInitializer {
     private static final Identifier BLOCKS = id("door_blocks");
-    private static final Identifier WALL_TILE = id("textures/block/backrooms_wall_block.png");
+    private static final Identifier WALL_TILE = id("textures/block/yellow_wall_block.png");
     private static final Identifier CARPET_TILE = id("textures/block/backrooms_carpet_block.png");
     private static final Identifier CEILING_TILE = id("textures/block/filled_ceiling_support.png");
     private static final Identifier LIGHT_TILE = id("textures/block/light_ceiling_support.png");

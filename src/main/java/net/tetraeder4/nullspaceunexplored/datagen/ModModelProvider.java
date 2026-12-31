@@ -132,10 +132,15 @@ public class ModModelProvider extends FabricModelProvider {
                 cardboardTop
         );
 
-        blockModelGenerators.family(ModBlocks.BACKROOMS_WALL_BLOCK)
-                .stairs(ModBlocks.DRYWALL_STAIRS)
-                .slab(ModBlocks.DRYWALL_SLAB)
-                .wall(ModBlocks.DRYWALL_WALL);
+        blockModelGenerators.family(ModBlocks.YELLOW_WALL_BLOCK)
+                .stairs(ModBlocks.YELLOW_WALL_STAIRS)
+                .slab(ModBlocks.YELLOW_WALL_SLAB)
+                .wall(ModBlocks.YELLOW_WALL);
+
+        blockModelGenerators.family(ModBlocks.WHITE_WALL_BLOCK)
+                .stairs(ModBlocks.WHITE_WALL_STAIRS)
+                .slab(ModBlocks.WHITE_WALL_SLAB)
+                .wall(ModBlocks.WHITE_WALL);
 
         blockModelGenerators.family(ModBlocks.BACKROOMS_CARPET_BLOCK)
                 .stairs(ModBlocks.SOGGY_CARPET_STAIRS)
@@ -156,7 +161,7 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        itemModelGenerators.generateFlatItem(ModItems.DRYWALL_DEBRIS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.YELLOW_WALL_DEBRIS, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.REINFORCED_BRICK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.LIGHT_PANEL, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.CARDBOARD, ModelTemplates.FLAT_ITEM);

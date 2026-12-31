@@ -17,9 +17,13 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider registries) {
         valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(ModBlocks.BACKROOMS_WALL_BLOCK)
-                .add(ModBlocks.DRYWALL_STAIRS)
-                .add(ModBlocks.DRYWALL_SLAB)
+                .add(ModBlocks.YELLOW_WALL_BLOCK)
+                .add(ModBlocks.YELLOW_WALL_STAIRS)
+                .add(ModBlocks.YELLOW_WALL_SLAB)
+                .add(ModBlocks.WHITE_WALL_BLOCK)
+                .add(ModBlocks.WHITE_WALL_STAIRS)
+                .add(ModBlocks.WHITE_WALL_SLAB)
+                .add(ModBlocks.WHITE_WALL)
                 .add(ModBlocks.CEILING_SUPPORT)
                 .add(ModBlocks.REINFORCED_BRICK_BLOCK)
                 .add(ModBlocks.IRON_GRATE)
@@ -40,10 +44,14 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.CARDBOARD_SLAB);
 
         valueLookupBuilder(BlockTags.NEEDS_IRON_TOOL)
-                .add(ModBlocks.BACKROOMS_WALL_BLOCK)
-                .add(ModBlocks.DRYWALL_STAIRS)
-                .add(ModBlocks.DRYWALL_SLAB)
-                .add(ModBlocks.DRYWALL_WALL)
+                .add(ModBlocks.YELLOW_WALL_BLOCK)
+                .add(ModBlocks.YELLOW_WALL_STAIRS)
+                .add(ModBlocks.YELLOW_WALL_SLAB)
+                .add(ModBlocks.YELLOW_WALL)
+                .add(ModBlocks.WHITE_WALL_BLOCK)
+                .add(ModBlocks.WHITE_WALL_STAIRS)
+                .add(ModBlocks.WHITE_WALL_SLAB)
+                .add(ModBlocks.WHITE_WALL)
                 .add(ModBlocks.REINFORCED_BRICK_BLOCK)
                 .add(ModBlocks.CLEAN_TILE_BLOCK)
                 .add(ModBlocks.IRON_GRATE)
@@ -51,19 +59,22 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.IRON_GRATE_SLAB);
 
         valueLookupBuilder(BlockTags.STAIRS)
-                .add(ModBlocks.DRYWALL_STAIRS)
+                .add(ModBlocks.YELLOW_WALL_STAIRS)
+                .add(ModBlocks.WHITE_WALL_STAIRS)
                 .add(ModBlocks.SOGGY_CARPET_STAIRS)
                 .add(ModBlocks.CARDBOARD_STAIRS)
                 .add(ModBlocks.IRON_GRATE_STAIRS);
 
         valueLookupBuilder(BlockTags.SLABS)
-                .add(ModBlocks.DRYWALL_SLAB)
+                .add(ModBlocks.YELLOW_WALL_SLAB)
+                .add(ModBlocks.WHITE_WALL_SLAB)
                 .add(ModBlocks.SOGGY_CARPET_SLAB)
                 .add(ModBlocks.CARDBOARD_SLAB)
                 .add(ModBlocks.IRON_GRATE_SLAB);
 
         valueLookupBuilder(BlockTags.WALLS)
-                .add(ModBlocks.DRYWALL_WALL);
+                .add(ModBlocks.YELLOW_WALL)
+                .add(ModBlocks.WHITE_WALL);
 
         valueLookupBuilder(BlockTags.CROPS)
                 .add(ModBlocks.MYSTERIOUS_FUNGUS_CROP);

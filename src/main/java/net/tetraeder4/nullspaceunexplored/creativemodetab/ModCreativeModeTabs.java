@@ -15,10 +15,10 @@ public class ModCreativeModeTabs {
 
     public static final CreativeModeTab BACKROOMS_ITEM_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
             NullspaceUnexplored.id("backrooms_items"),
-            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.DRYWALL_DEBRIS))
+            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.YELLOW_WALL_DEBRIS))
                     .title(Component.translatable("creativemodetab.nullspaceunexplored.backrooms_items"))
                     .displayItems((parameters, output) -> {
-                        output.accept(ModItems.DRYWALL_DEBRIS);
+                        output.accept(ModItems.YELLOW_WALL_DEBRIS);
                         output.accept(ModItems.REINFORCED_BRICK);
                         output.accept(ModItems.LIGHT_PANEL);
                         output.accept(ModItems.CARDBOARD);
@@ -30,13 +30,17 @@ public class ModCreativeModeTabs {
 
     public static final CreativeModeTab BACKROOMS_BLOCK_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
             NullspaceUnexplored.id("backrooms_blocks"),
-            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.BACKROOMS_WALL_BLOCK))
+            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.YELLOW_WALL_BLOCK))
                     .title(Component.translatable("creativemodetab.nullspaceunexplored.backrooms_blocks"))
                     .displayItems((parameters, output) -> {
-                        output.accept(ModBlocks.BACKROOMS_WALL_BLOCK);
-                        output.accept(ModBlocks.DRYWALL_STAIRS);
-                        output.accept(ModBlocks.DRYWALL_SLAB);
-                        output.accept(ModBlocks.DRYWALL_WALL);
+                        output.accept(ModBlocks.YELLOW_WALL_BLOCK);
+                        output.accept(ModBlocks.YELLOW_WALL_STAIRS);
+                        output.accept(ModBlocks.YELLOW_WALL_SLAB);
+                        output.accept(ModBlocks.YELLOW_WALL);
+                        output.accept(ModBlocks.WHITE_WALL_BLOCK);
+                        output.accept(ModBlocks.WHITE_WALL_STAIRS);
+                        output.accept(ModBlocks.WHITE_WALL_SLAB);
+                        output.accept(ModBlocks.WHITE_WALL);
                         output.accept(ModBlocks.BACKROOMS_CARPET_BLOCK);
                         output.accept(ModBlocks.SOGGY_CARPET_STAIRS);
                         output.accept(ModBlocks.SOGGY_CARPET_SLAB);

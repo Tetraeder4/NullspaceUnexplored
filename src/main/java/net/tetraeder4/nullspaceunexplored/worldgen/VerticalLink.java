@@ -88,7 +88,7 @@ enum VerticalLink {
                     && (outbound ? across < 16 - halfWidth + 2 : across >= 16 + halfWidth - 2)) {
                 int step = outbound ? along - startX + 1 : endX - along;
                 if (start + step <= end) {
-                    column[start + step] = ModBlocks.DRYWALL_STAIRS.defaultBlockState()
+                    column[start + step] = ModBlocks.YELLOW_WALL_STAIRS.defaultBlockState()
                             .setValue(StairBlock.FACING, outbound ? forward : forward.getOpposite());
                 } else {
                     column[end] = LevelSpec.BRICK;

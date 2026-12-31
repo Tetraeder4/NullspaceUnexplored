@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nullspaceunexplored:white_wall_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_wall_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nullspaceunexplored:white_wall_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_white_wall_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nullspaceunexplored:white_wall_stairs"
+    ]
+  }
+}

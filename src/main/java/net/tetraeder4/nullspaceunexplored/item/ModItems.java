@@ -12,7 +12,7 @@ import net.tetraeder4.nullspaceunexplored.block.ModBlocks;
 import java.util.function.Function;
 
 public class ModItems {
-    public static final Item DRYWALL_DEBRIS = registerItem("drywall_debris", Item::new);
+    public static final Item YELLOW_WALL_DEBRIS = registerItem("yellow_wall_debris", Item::new);
     public static final Item REINFORCED_BRICK = registerItem("reinforced_brick", Item::new);
     public static final Item LIGHT_PANEL =registerItem("light_panel", Item::new);
     public static final Item CARDBOARD =registerItem("cardboard", Item::new);

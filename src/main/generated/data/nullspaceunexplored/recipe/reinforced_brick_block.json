@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "reinforced bricks",
+  "key": {
+    "#": "nullspaceunexplored:reinforced_brick"
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nullspaceunexplored:reinforced_brick_block"
+  }
+}

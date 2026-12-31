@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nullspaceunexplored:reinforced_brick_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yellow_wall_debris": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nullspaceunexplored:yellow_wall_debris"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yellow_wall_debris"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nullspaceunexplored:reinforced_brick_block"
+    ]
+  }
+}

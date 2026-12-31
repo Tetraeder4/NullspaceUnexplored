@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "white wall",
+  "key": {
+    "#": "nullspaceunexplored:white_wall_block"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nullspaceunexplored:white_wall_stairs"
+  }
+}

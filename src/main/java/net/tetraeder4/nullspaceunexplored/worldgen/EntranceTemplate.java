@@ -33,7 +33,7 @@ public final class EntranceTemplate {
     public static BlockState block(int u, int dy, int v) {
         if (dy == 0) return ModBlocks.BACKROOMS_CARPET_BLOCK.defaultBlockState();
         if (dy == HEIGHT - 1) return u % 4 == 1 && (v - BEHIND) % 4 == 1 ? LevelSpec.LIGHT : LevelSpec.TILE;
-        return PLAN[v].charAt(u) == '#' ? ModBlocks.BACKROOMS_WALL_BLOCK.defaultBlockState() : FloorPlan.AIR;
+        return PLAN[v].charAt(u) == '#' ? ModBlocks.YELLOW_WALL_BLOCK.defaultBlockState() : FloorPlan.AIR;
     }
 
     static void write(BlockState[] column, int x, int z, FloorPlan floor) {

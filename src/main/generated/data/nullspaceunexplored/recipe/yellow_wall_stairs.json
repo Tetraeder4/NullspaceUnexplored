@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "yellow wall",
+  "key": {
+    "#": "nullspaceunexplored:yellow_wall_stairs"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nullspaceunexplored:yellow_wall_stairs"
+  }
+}

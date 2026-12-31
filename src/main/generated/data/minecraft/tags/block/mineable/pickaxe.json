@@ -1,8 +1,12 @@
 {
   "values": [
-    "nullspaceunexplored:backrooms_wall_block",
-    "nullspaceunexplored:drywall_stairs",
-    "nullspaceunexplored:drywall_slab",
+    "nullspaceunexplored:yellow_wall_block",
+    "nullspaceunexplored:yellow_wall_stairs",
+    "nullspaceunexplored:yellow_wall_slab",
+    "nullspaceunexplored:white_wall_block",
+    "nullspaceunexplored:white_wall_stairs",
+    "nullspaceunexplored:white_wall_slab",
+    "nullspaceunexplored:white_wall",
     "nullspaceunexplored:ceiling_support",
     "nullspaceunexplored:reinforced_brick_block",
     "nullspaceunexplored:iron_grate",
