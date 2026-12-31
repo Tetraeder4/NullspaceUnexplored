@@ -1,9 +1,9 @@
 // 26.1.2	-999999999-01-01T00:00:00	Nullspace Unexplored/Tags for minecraft:block
 071f46a44d8efb4b5c2cdb6951346cbcfcf5d99e data/minecraft/tags/block/crops.json
 9a11ee47710b93a6ea46491d3c251e7f8584a455 data/minecraft/tags/block/mineable/axe.json
-015beb75d50a0e91bbf268a0cdfc8dbfe2b2303a data/minecraft/tags/block/mineable/hoe.json
-04f8b90b434c3336901cef57359eeccb83b146ea data/minecraft/tags/block/mineable/pickaxe.json
-94c265351130edc16615261e6139d618b498ddc2 data/minecraft/tags/block/needs_iron_tool.json
+a4fa5a411b5b2be0ccaacfd468dc7f98fd712f20 data/minecraft/tags/block/mineable/hoe.json
+690c5b6edc996331ad34a1e9c0d5bcbe03016801 data/minecraft/tags/block/mineable/pickaxe.json
+b82b7ebdd87695918fbb2f8753632283a818d01e data/minecraft/tags/block/needs_iron_tool.json
 e69847a68d9e5901f8fb296cc18c0b2a50f8e48f data/minecraft/tags/block/slabs.json
 0969f5db0113e5a45daa6aedab2117e8e7aa8358 data/minecraft/tags/block/stairs.json
 604a01aa3a8e773167b20428d2101787a38360f8 data/minecraft/tags/block/walls.json

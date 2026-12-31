@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "white wall",
+  "ingredients": [
+    "nullspaceunexplored:reinforced_brick",
+    "nullspaceunexplored:white_wall_block"
+  ],
+  "result": {
+    "count": 2,
+    "id": "nullspaceunexplored:damaged_white_wall_block"
+  }
+}

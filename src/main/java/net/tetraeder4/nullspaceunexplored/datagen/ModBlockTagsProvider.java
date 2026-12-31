@@ -24,6 +24,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.WHITE_WALL_STAIRS)
                 .add(ModBlocks.WHITE_WALL_SLAB)
                 .add(ModBlocks.WHITE_WALL)
+                .add(ModBlocks.DAMAGED_WHITE_WALL_BLOCK)
                 .add(ModBlocks.CEILING_SUPPORT)
                 .add(ModBlocks.REINFORCED_BRICK_BLOCK)
                 .add(ModBlocks.IRON_GRATE)
@@ -32,6 +33,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.CLEAN_TILE_BLOCK);
 
         valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE)
+                .add(ModBlocks.SLIGHTLY_MOLDY_BACKROOMS_CARPET_BLOCK)
                 .add(ModBlocks.MOLDY_CARPET_BLOCK)
                 .add(ModBlocks.BACKROOMS_CARPET_BLOCK)
                 .add(ModBlocks.SOGGY_CARPET_STAIRS)
@@ -52,6 +54,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.WHITE_WALL_STAIRS)
                 .add(ModBlocks.WHITE_WALL_SLAB)
                 .add(ModBlocks.WHITE_WALL)
+                .add(ModBlocks.DAMAGED_WHITE_WALL_BLOCK)
                 .add(ModBlocks.REINFORCED_BRICK_BLOCK)
                 .add(ModBlocks.CLEAN_TILE_BLOCK)
                 .add(ModBlocks.IRON_GRATE)

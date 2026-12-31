@@ -71,6 +71,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.WHITE_DYE), has(Items.WHITE_DYE))
                         .group("white wall").save(output, "white_wall_from_sand_paper_dye");
 
+                shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DAMAGED_WHITE_WALL_BLOCK, 2)
+                        .requires(ModItems.REINFORCED_BRICK, 1)
+                        .requires(ModBlocks.WHITE_WALL_BLOCK, 1)
+                        .unlockedBy(getHasName(ModItems.REINFORCED_BRICK), has(ModItems.REINFORCED_BRICK))
+                        .group("white wall").save(output, "damaged_white_wall_from_reinforced_brick");
+
                 shapeless(RecipeCategory.MISC, ModItems.CARDBOARD, 4)
                         .requires(ModBlocks.CARDBOARD_BLOCK)
                         .unlockedBy(getHasName(ModBlocks.CARDBOARD_BLOCK), has(ModBlocks.CARDBOARD_BLOCK))

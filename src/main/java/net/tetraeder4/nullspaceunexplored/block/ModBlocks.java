@@ -23,7 +23,11 @@ public class ModBlocks {
             properties -> new Block(yellowWallProperties(properties)));
     public static final Block WHITE_WALL_BLOCK = registerBlock("white_wall_block",
             properties -> new Block(whiteWallProperties(properties)));
+    public static final Block DAMAGED_WHITE_WALL_BLOCK = registerBlock("damaged_white_wall_block",
+            properties -> new Block(whiteWallProperties(properties)));
     public static final Block BACKROOMS_CARPET_BLOCK = registerBlock("backrooms_carpet_block",
+            properties -> new Block(soggyCarpetProperties(properties)));
+    public static final Block SLIGHTLY_MOLDY_BACKROOMS_CARPET_BLOCK = registerBlock("slightly_moldy_backrooms_carpet_block",
             properties -> new Block(soggyCarpetProperties(properties)));
     public static final Block BACKROOMS_LAMP_BLOCK = registerBlock("backrooms_lamp_block",
             properties -> new BackroomsLampBlock(properties.strength(3f)
