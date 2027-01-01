@@ -2,6 +2,9 @@
   "values": [
     "nullspaceunexplored:yellow_wall_stairs",
     "nullspaceunexplored:white_wall_stairs",
+    "nullspaceunexplored:red_wall_stairs",
+    "nullspaceunexplored:black_wall_stairs",
+    "nullspaceunexplored:green_wall_stairs",
     "nullspaceunexplored:soggy_carpet_stairs",
     "nullspaceunexplored:cardboard_stairs",
     "nullspaceunexplored:iron_grate_stairs"

@@ -23,9 +23,15 @@ public class ModBlocks {
     public static final Block YELLOW_WALL_BLOCK = registerBlock("yellow_wall_block",
             properties -> new Block(yellowWallProperties(properties)));
     public static final Block WHITE_WALL_BLOCK = registerBlock("white_wall_block",
-            properties -> new Block(whiteWallProperties(properties)));
+            properties -> new Block(dyedWallProperties(properties)));
+    public static final Block RED_WALL_BLOCK = registerBlock("red_wall_block",
+            properties -> new Block(dyedWallProperties(properties)));
+    public static final Block BLACK_WALL_BLOCK = registerBlock("black_wall_block",
+            properties -> new Block(dyedWallProperties(properties)));
+    public static final Block GREEN_WALL_BLOCK = registerBlock("green_wall_block",
+            properties -> new Block(dyedWallProperties(properties)));
     public static final Block DAMAGED_WHITE_WALL_BLOCK = registerBlock("damaged_white_wall_block",
-            properties -> new Block(whiteWallProperties(properties)));
+            properties -> new Block(dyedWallProperties(properties)));
     public static final Block BACKROOMS_CARPET_BLOCK = registerBlock("backrooms_carpet_block",
             properties -> new Block(soggyCarpetProperties(properties)));
     public static final Block SLIGHTLY_MOLDY_BACKROOMS_CARPET_BLOCK = registerBlock("slightly_moldy_backrooms_carpet_block",
@@ -35,7 +41,7 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(BackroomsLampBlock.CLICKED) ? 15 : 0)));
     public static final Block EXIT_SIGN = registerBlock("exit_sign",
             properties -> new ExitSignBlock(properties.lightLevel(state -> state.getValue(ExitSignBlock.LIT) ? 8 : 0).strength(1f).sound(SoundType.METAL)
-                    .noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
+                    .noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Block CEILING_SUPPORT = registerBlock("ceiling_support",
             properties -> new CeilingSupport(properties.strength(8f).requiresCorrectToolForDrops().noOcclusion()
                     .lightLevel(state -> (state.getValue(CeilingSupport.TYPE) == CeilingSupport.Type.LIGHT_PANEL) ? 15 : 0)
@@ -64,11 +70,32 @@ public class ModBlocks {
             properties -> new WallBlock(yellowWallProperties(properties)));
     public static final Block WHITE_WALL_STAIRS = registerBlock("white_wall_stairs",
             properties -> new StairBlock(ModBlocks.WHITE_WALL_BLOCK.defaultBlockState(),
-                    whiteWallProperties(properties)));
+                    dyedWallProperties(properties)));
     public static final Block WHITE_WALL_SLAB = registerBlock("white_wall_slab",
-            properties -> new SlabBlock(whiteWallProperties(properties)));
+            properties -> new SlabBlock(dyedWallProperties(properties)));
     public static final Block WHITE_WALL = registerBlock("white_wall",
-            properties -> new WallBlock(whiteWallProperties(properties)));
+            properties -> new WallBlock(dyedWallProperties(properties)));
+    public static final Block RED_WALL_STAIRS = registerBlock("red_wall_stairs",
+            properties -> new StairBlock(ModBlocks.RED_WALL_BLOCK.defaultBlockState(),
+                    dyedWallProperties(properties)));
+    public static final Block RED_WALL_SLAB = registerBlock("red_wall_slab",
+            properties -> new SlabBlock(dyedWallProperties(properties)));
+    public static final Block RED_WALL = registerBlock("red_wall",
+            properties -> new WallBlock(dyedWallProperties(properties)));
+    public static final Block BLACK_WALL_STAIRS = registerBlock("black_wall_stairs",
+            properties -> new StairBlock(ModBlocks.BLACK_WALL_BLOCK.defaultBlockState(),
+                    dyedWallProperties(properties)));
+    public static final Block BLACK_WALL_SLAB = registerBlock("black_wall_slab",
+            properties -> new SlabBlock(dyedWallProperties(properties)));
+    public static final Block BLACK_WALL = registerBlock("black_wall",
+            properties -> new WallBlock(dyedWallProperties(properties)));
+    public static final Block GREEN_WALL_STAIRS = registerBlock("green_wall_stairs",
+            properties -> new StairBlock(ModBlocks.GREEN_WALL_BLOCK.defaultBlockState(),
+                    dyedWallProperties(properties)));
+    public static final Block GREEN_WALL_SLAB = registerBlock("green_wall_slab",
+            properties -> new SlabBlock(dyedWallProperties(properties)));
+    public static final Block GREEN_WALL = registerBlock("green_wall",
+            properties -> new WallBlock(dyedWallProperties(properties)));
     public static final Block SOGGY_CARPET_STAIRS = registerBlock("soggy_carpet_stairs",
             properties -> new StairBlock(ModBlocks.BACKROOMS_CARPET_BLOCK.defaultBlockState(),
                     soggyCarpetProperties(properties)));
@@ -111,7 +138,7 @@ public class ModBlocks {
                 .sound(SoundType.CHISELED_BOOKSHELF);
     }
 
-    private static BlockBehaviour.Properties whiteWallProperties(BlockBehaviour.Properties properties) {
+    private static BlockBehaviour.Properties dyedWallProperties(BlockBehaviour.Properties properties) {
         return properties.strength(8f)
                 .requiresCorrectToolForDrops()
                 .sound(SoundType.CHISELED_BOOKSHELF);

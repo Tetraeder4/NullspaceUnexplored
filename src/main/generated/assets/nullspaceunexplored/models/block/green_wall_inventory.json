@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "nullspaceunexplored:block/green_wall_block"
+  }
+}

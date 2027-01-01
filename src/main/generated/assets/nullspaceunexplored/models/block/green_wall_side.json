@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "nullspaceunexplored:block/green_wall_block"
+  }
+}

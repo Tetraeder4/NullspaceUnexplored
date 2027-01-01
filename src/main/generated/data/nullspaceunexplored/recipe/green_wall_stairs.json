@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "green wall",
+  "key": {
+    "#": "nullspaceunexplored:green_wall_block"
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nullspaceunexplored:green_wall_stairs"
+  }
+}

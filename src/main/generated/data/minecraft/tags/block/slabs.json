@@ -2,6 +2,9 @@
   "values": [
     "nullspaceunexplored:yellow_wall_slab",
     "nullspaceunexplored:white_wall_slab",
+    "nullspaceunexplored:red_wall_slab",
+    "nullspaceunexplored:black_wall_slab",
+    "nullspaceunexplored:green_wall_slab",
     "nullspaceunexplored:soggy_carpet_slab",
     "nullspaceunexplored:cardboard_slab",
     "nullspaceunexplored:iron_grate_slab"

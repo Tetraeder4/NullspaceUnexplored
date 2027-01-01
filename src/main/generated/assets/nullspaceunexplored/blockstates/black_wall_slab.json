@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "nullspaceunexplored:block/black_wall_slab"
+    },
+    "type=double": {
+      "model": "nullspaceunexplored:block/black_wall_block"
+    },
+    "type=top": {
+      "model": "nullspaceunexplored:block/black_wall_slab_top"
+    }
+  }
+}

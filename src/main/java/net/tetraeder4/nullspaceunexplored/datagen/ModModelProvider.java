@@ -143,6 +143,18 @@ public class ModModelProvider extends FabricModelProvider {
                 .stairs(ModBlocks.WHITE_WALL_STAIRS)
                 .slab(ModBlocks.WHITE_WALL_SLAB)
                 .wall(ModBlocks.WHITE_WALL);
+        blockModelGenerators.family(ModBlocks.RED_WALL_BLOCK)
+                .stairs(ModBlocks.RED_WALL_STAIRS)
+                .slab(ModBlocks.RED_WALL_SLAB)
+                .wall(ModBlocks.RED_WALL);
+        blockModelGenerators.family(ModBlocks.BLACK_WALL_BLOCK)
+                .stairs(ModBlocks.BLACK_WALL_STAIRS)
+                .slab(ModBlocks.BLACK_WALL_SLAB)
+                .wall(ModBlocks.BLACK_WALL);
+        blockModelGenerators.family(ModBlocks.GREEN_WALL_BLOCK)
+                .stairs(ModBlocks.GREEN_WALL_STAIRS)
+                .slab(ModBlocks.GREEN_WALL_SLAB)
+                .wall(ModBlocks.GREEN_WALL);
 
         blockModelGenerators.family(ModBlocks.BACKROOMS_CARPET_BLOCK)
                 .stairs(ModBlocks.SOGGY_CARPET_STAIRS)

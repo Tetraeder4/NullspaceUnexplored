@@ -2,8 +2,8 @@
 071f46a44d8efb4b5c2cdb6951346cbcfcf5d99e data/minecraft/tags/block/crops.json
 9a11ee47710b93a6ea46491d3c251e7f8584a455 data/minecraft/tags/block/mineable/axe.json
 a4fa5a411b5b2be0ccaacfd468dc7f98fd712f20 data/minecraft/tags/block/mineable/hoe.json
-7aad615aa5ec3375ed6d2f4fc51ad08e28fd27c4 data/minecraft/tags/block/mineable/pickaxe.json
-b82b7ebdd87695918fbb2f8753632283a818d01e data/minecraft/tags/block/needs_iron_tool.json
-e69847a68d9e5901f8fb296cc18c0b2a50f8e48f data/minecraft/tags/block/slabs.json
-0969f5db0113e5a45daa6aedab2117e8e7aa8358 data/minecraft/tags/block/stairs.json
-604a01aa3a8e773167b20428d2101787a38360f8 data/minecraft/tags/block/walls.json
+903da42dbfb57af271215e521d01401e27300df4 data/minecraft/tags/block/mineable/pickaxe.json
+8aae13c24214bc62a654c58e22cf250f8ca19d85 data/minecraft/tags/block/needs_iron_tool.json
+8dc7e01924dcd08202779d17253e6d07bc741153 data/minecraft/tags/block/slabs.json
+57e369acb5f31c8fe93fe08642b3a5001c6ac46f data/minecraft/tags/block/stairs.json
+16f947a603bc455f8ccced423ff8bd03b8af7c85 data/minecraft/tags/block/walls.json

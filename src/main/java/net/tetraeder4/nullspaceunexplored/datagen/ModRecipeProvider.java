@@ -79,6 +79,24 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .requires(Items.WHITE_DYE, 1)
                         .unlockedBy(getHasName(Items.WHITE_DYE), has(Items.WHITE_DYE))
                         .group("white wall").save(output, "white_wall_from_sand_paper_dye");
+                shapeless(RecipeCategory.MISC, ModBlocks.RED_WALL_BLOCK, 8)
+                        .requires(Items.SAND, 4)
+                        .requires(Items.PAPER, 4)
+                        .requires(Items.RED_DYE, 1)
+                        .unlockedBy(getHasName(Items.RED_DYE), has(Items.RED_DYE))
+                        .group("red wall").save(output, "red_wall_from_sand_paper_dye");
+                shapeless(RecipeCategory.MISC, ModBlocks.BLACK_WALL_BLOCK, 8)
+                        .requires(Items.SAND, 4)
+                        .requires(Items.PAPER, 4)
+                        .requires(Items.BLACK_DYE, 1)
+                        .unlockedBy(getHasName(Items.BLACK_DYE), has(Items.BLACK_DYE))
+                        .group("black wall").save(output, "black_wall_from_sand_paper_dye");
+                shapeless(RecipeCategory.MISC, ModBlocks.GREEN_WALL_BLOCK, 8)
+                        .requires(Items.SAND, 4)
+                        .requires(Items.PAPER, 4)
+                        .requires(Items.GREEN_DYE, 1)
+                        .unlockedBy(getHasName(Items.GREEN_DYE), has(Items.GREEN_DYE))
+                        .group("green wall").save(output, "green_wall_from_sand_paper_dye");
 
                 shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DAMAGED_WHITE_WALL_BLOCK, 2)
                         .requires(ModItems.REINFORCED_BRICK, 1)
@@ -98,6 +116,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stairBuilder(ModBlocks.WHITE_WALL_STAIRS, Ingredient.of(ModBlocks.WHITE_WALL_BLOCK))
                         .unlockedBy(getHasName(ModBlocks.WHITE_WALL_BLOCK), has(ModBlocks.WHITE_WALL_BLOCK))
                         .group("white wall").save(output);
+                stairBuilder(ModBlocks.RED_WALL_STAIRS, Ingredient.of(ModBlocks.RED_WALL_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.RED_WALL_BLOCK), has(ModBlocks.RED_WALL_BLOCK))
+                        .group("red wall").save(output);
+                stairBuilder(ModBlocks.BLACK_WALL_STAIRS, Ingredient.of(ModBlocks.BLACK_WALL_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.BLACK_WALL_BLOCK), has(ModBlocks.BLACK_WALL_BLOCK))
+                        .group("black wall").save(output);
+                stairBuilder(ModBlocks.GREEN_WALL_STAIRS, Ingredient.of(ModBlocks.GREEN_WALL_BLOCK))
+                        .unlockedBy(getHasName(ModBlocks.GREEN_WALL_BLOCK), has(ModBlocks.GREEN_WALL_BLOCK))
+                        .group("green wall").save(output);
 
                 stairBuilder(ModBlocks.SOGGY_CARPET_STAIRS, Ingredient.of(ModBlocks.BACKROOMS_CARPET_BLOCK))
                         .unlockedBy(getHasName(ModBlocks.BACKROOMS_CARPET_BLOCK), has(ModBlocks.BACKROOMS_CARPET_BLOCK))
@@ -137,12 +164,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.YELLOW_WALL_SLAB, ModBlocks.YELLOW_WALL_BLOCK);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WHITE_WALL_SLAB, ModBlocks.WHITE_WALL_BLOCK);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RED_WALL_SLAB, ModBlocks.RED_WALL_BLOCK);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLACK_WALL_SLAB, ModBlocks.BLACK_WALL_BLOCK);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GREEN_WALL_SLAB, ModBlocks.GREEN_WALL_BLOCK);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOGGY_CARPET_SLAB, ModBlocks.BACKROOMS_CARPET_BLOCK);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.IRON_GRATE_SLAB, ModBlocks.IRON_GRATE_SLAB);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARDBOARD_SLAB, ModBlocks.CARDBOARD_BLOCK);
 
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.YELLOW_WALL, ModBlocks.YELLOW_WALL_BLOCK);
                 wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WHITE_WALL, ModBlocks.WHITE_WALL_BLOCK);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RED_WALL, ModBlocks.RED_WALL_BLOCK);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLACK_WALL, ModBlocks.BLACK_WALL_BLOCK);
+                wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GREEN_WALL, ModBlocks.GREEN_WALL_BLOCK);
             }
         };
     }

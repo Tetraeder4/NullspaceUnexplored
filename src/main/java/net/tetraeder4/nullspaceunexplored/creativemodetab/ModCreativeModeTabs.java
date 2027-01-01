@@ -41,6 +41,18 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.WHITE_WALL_STAIRS);
                         output.accept(ModBlocks.WHITE_WALL_SLAB);
                         output.accept(ModBlocks.WHITE_WALL);
+                        output.accept(ModBlocks.RED_WALL_BLOCK);
+                        output.accept(ModBlocks.RED_WALL_STAIRS);
+                        output.accept(ModBlocks.RED_WALL_SLAB);
+                        output.accept(ModBlocks.RED_WALL);
+                        output.accept(ModBlocks.BLACK_WALL_BLOCK);
+                        output.accept(ModBlocks.BLACK_WALL_STAIRS);
+                        output.accept(ModBlocks.BLACK_WALL_SLAB);
+                        output.accept(ModBlocks.BLACK_WALL);
+                        output.accept(ModBlocks.GREEN_WALL_BLOCK);
+                        output.accept(ModBlocks.GREEN_WALL_STAIRS);
+                        output.accept(ModBlocks.GREEN_WALL_SLAB);
+                        output.accept(ModBlocks.GREEN_WALL);
                         output.accept(ModBlocks.DAMAGED_WHITE_WALL_BLOCK);
                         output.accept(ModBlocks.BACKROOMS_CARPET_BLOCK);
                         output.accept(ModBlocks.SLIGHTLY_MOLDY_BACKROOMS_CARPET_BLOCK);

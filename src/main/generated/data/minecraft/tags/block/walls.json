@@ -1,6 +1,9 @@
 {
   "values": [
     "nullspaceunexplored:yellow_wall",
-    "nullspaceunexplored:white_wall"
+    "nullspaceunexplored:white_wall",
+    "nullspaceunexplored:red_wall",
+    "nullspaceunexplored:black_wall",
+    "nullspaceunexplored:green_wall"
   ]
 }
