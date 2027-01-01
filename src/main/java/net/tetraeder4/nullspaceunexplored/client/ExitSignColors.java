@@ -9,7 +9,7 @@ import java.util.List;
 public final class ExitSignColors implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        // Only the two display faces in the unlit model use tint index 0.
+        // Tint the entire unlit panel while leaving the mounting bracket unchanged.
         BlockColorRegistry.register(List.of(state -> 0xFF737373), ModBlocks.EXIT_SIGN);
     }
 }
