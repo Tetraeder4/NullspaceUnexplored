@@ -19,7 +19,8 @@
 			"net.tetraeder4.nullspaceunexplored.NullspaceUnexplored"
 		],
 		"client": [
-			"net.tetraeder4.nullspaceunexplored.client.DoorPortalRenderer"
+			"net.tetraeder4.nullspaceunexplored.client.DoorPortalRenderer",
+			"net.tetraeder4.nullspaceunexplored.client.ExitSignColors"
 		],
 		"fabric-datagen": [
 			"net.tetraeder4.nullspaceunexplored.NullspaceUnexploredDataGenerator"

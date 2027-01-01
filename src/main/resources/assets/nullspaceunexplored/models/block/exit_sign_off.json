@@ -1,0 +1,38 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "nullspaceunexplored:block/exit_sign",
+		"particle": "nullspaceunexplored:block/exit_sign"
+	},
+	"elements": [
+		{
+			"from": [1, 8, 7],
+			"to": [15, 15, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -1, 7]},
+			"faces": {
+				"north": {"uv": [0, 0, 7, 3.5], "tintindex": 0, "texture": "#0"},
+				"east": {"uv": [8, 5, 9, 8.5], "texture": "#0"},
+				"south": {"uv": [0, 3.5, 7, 7], "tintindex": 0, "texture": "#0"},
+				"west": {"uv": [8, 8.5, 9, 12], "texture": "#0"},
+				"up": {"uv": [7, 2, 14, 3], "texture": "#0"},
+				"down": {"uv": [7, 3, 14, 4], "texture": "#0"}
+			}
+		},
+		{
+			"from": [0, 15, 6],
+			"to": [16, 16, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 7]},
+			"faces": {
+				"north": {"uv": [7, 4, 15, 4.5], "texture": "#0"},
+				"east": {"uv": [0, 9, 2, 9.5], "texture": "#0"},
+				"south": {"uv": [7, 4.5, 15, 5], "texture": "#0"},
+				"west": {"uv": [2, 9, 4, 9.5], "texture": "#0"},
+				"up": {"uv": [0, 7, 8, 9], "texture": "#0"},
+				"down": {"uv": [7, 0, 15, 2], "texture": "#0"}
+			}
+		}
+	]
+}

@@ -42,6 +42,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.WHITE_WALL_SLAB);
         dropSelf(ModBlocks.WHITE_WALL);
         dropSelf(ModBlocks.DAMAGED_WHITE_WALL_BLOCK);
+        dropSelf(ModBlocks.EXIT_SIGN);
         dropSelf(ModBlocks.BACKROOMS_CARPET_BLOCK);
         dropSelf(ModBlocks.SLIGHTLY_MOLDY_BACKROOMS_CARPET_BLOCK);
         dropSelf(ModBlocks.MOLDY_CARPET_BLOCK);

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:green_dye",
+    "L": "minecraft:redstone_lamp"
+  },
+  "pattern": [
+    " G ",
+    "GLG",
+    " G "
+  ],
+  "result": {
+    "id": "nullspaceunexplored:exit_sign"
+  }
+}

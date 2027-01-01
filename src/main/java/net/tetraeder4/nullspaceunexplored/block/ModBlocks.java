@@ -13,6 +13,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.tetraeder4.nullspaceunexplored.block.custom.BackroomsLampBlock;
 import net.tetraeder4.nullspaceunexplored.block.custom.CeilingSupport;
+import net.tetraeder4.nullspaceunexplored.block.custom.ExitSignBlock;
 import net.tetraeder4.nullspaceunexplored.block.custom.MysteriousFungusCropBlock;
 
 import java.util.function.Function;
@@ -32,6 +33,9 @@ public class ModBlocks {
     public static final Block BACKROOMS_LAMP_BLOCK = registerBlock("backrooms_lamp_block",
             properties -> new BackroomsLampBlock(properties.strength(3f)
                     .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(BackroomsLampBlock.CLICKED) ? 15 : 0)));
+    public static final Block EXIT_SIGN = registerBlock("exit_sign",
+            properties -> new ExitSignBlock(properties.lightLevel(state -> state.getValue(ExitSignBlock.LIT) ? 8 : 0).strength(1f).sound(SoundType.METAL)
+                    .noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
     public static final Block CEILING_SUPPORT = registerBlock("ceiling_support",
             properties -> new CeilingSupport(properties.strength(8f).requiresCorrectToolForDrops().noOcclusion()
                     .lightLevel(state -> (state.getValue(CeilingSupport.TYPE) == CeilingSupport.Type.LIGHT_PANEL) ? 15 : 0)

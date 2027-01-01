@@ -49,6 +49,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.IRON_GRATE), has(ModBlocks.IRON_GRATE))
                         .group("iron grate").save(output);
 
+                shaped(RecipeCategory.DECORATIONS, ModBlocks.EXIT_SIGN)
+                        .pattern(" G ")
+                        .pattern("GLG")
+                        .pattern(" G ")
+                        .define('G', Items.GREEN_DYE)
+                        .define('L', Items.REDSTONE_LAMP)
+                        .unlockedBy(getHasName(Items.REDSTONE_LAMP), has(Items.REDSTONE_LAMP))
+                        .save(output);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CEILING_SUPPORT,4)
                         .pattern("N N")
                         .pattern("BBB")

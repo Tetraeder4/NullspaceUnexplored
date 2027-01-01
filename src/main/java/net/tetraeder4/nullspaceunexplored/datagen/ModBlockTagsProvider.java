@@ -26,6 +26,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.WHITE_WALL)
                 .add(ModBlocks.DAMAGED_WHITE_WALL_BLOCK)
                 .add(ModBlocks.CEILING_SUPPORT)
+                .add(ModBlocks.EXIT_SIGN)
                 .add(ModBlocks.REINFORCED_BRICK_BLOCK)
                 .add(ModBlocks.IRON_GRATE)
                 .add(ModBlocks.IRON_GRATE_STAIRS)
